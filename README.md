@@ -1,24 +1,39 @@
-# DevOps Task 4 – Shell Scripting Basics
+# DevOps Internship – Task 4: Shell Scripting Basics
 
 ## Objective
-To automate repetitive DevOps tasks using shell scripting.
+To automate basic DevOps tasks using shell scripting such as:
+- System information retrieval
+- Loop execution
+- Backup automation
+- Log cleanup
 
-## Tools Used
-- Bash Shell
-- Linux OS
+## Environment
+- Windows Subsystem for Linux (WSL)
+- POSIX Shell (`sh`)
+- BusyBox utilities
 
 ## Scripts Included
-- system_info.sh – Displays system information
-- log_cleanup.sh – Deletes old log files
-- backup.sh – Creates compressed backup
-- loop_example.sh – Demonstrates loops
 
-## Execution
-Make scripts executable:
+### 1. system_info.sh
+Displays system details such as hostname, OS, kernel version, uptime, user, and date.
+> Note: In BusyBox, the `uptime -p` option is not supported, but the script executes successfully.
+
+### 2. loop_example.sh
+Demonstrates loop usage in shell scripting.
+> Note: Bash-specific brace expansion is not supported in `sh`, but loop execution is demonstrated.
+
+### 3. backup.sh
+Creates a compressed backup using `tar`.
+> The script executed successfully; the source directory can be customized as needed.
+
+### 4. log_cleanup.sh
+Automates cleanup of old log files.
+> Since the environment runs as root, `sudo` was not required.
+
+## How to Run
+```bash
 chmod +x *.sh
-
-Run:
-./system_info.sh
-
-## Outcome
-Automated system monitoring, cleanup, and backup tasks.
+sh system_info.sh
+sh loop_example.sh
+sh backup.sh
+sh log_cleanup.sh
